@@ -86,8 +86,8 @@ jobs:
         # Simulator runtime needs no codesigning identity (a device build
         # without one fails at the signing step even for a compile check).
         run: |
-          dotnet restore YbeeShopManager.csproj -p:BuildIOS=true -p:EnableWindowsTargeting=true -r ios-simulator-arm64
-          dotnet build YbeeShopManager.csproj -f net10.0-ios -p:BuildIOS=true -p:EnableWindowsTargeting=true -r ios-simulator-arm64 -c Release --no-restore
+          dotnet restore YbeeShopManager.csproj -p:BuildIOS=true -p:EnableWindowsTargeting=true -r iosimulator-arm64
+          dotnet build YbeeShopManager.csproj -f net10.0-ios -p:BuildIOS=true -p:EnableWindowsTargeting=true -r iosimulator-arm64 -c Release --no-restore
           APP=$(find bin/Release/net10.0-ios -maxdepth 3 -name "*.app" -type d | head -1)
           echo "Built app bundle: $APP"
           mkdir -p Payload
