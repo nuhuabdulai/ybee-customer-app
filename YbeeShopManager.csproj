@@ -37,7 +37,9 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.100" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
-    <MauiImage Include="Resources\Images\*" />
+    <!-- logo_tile.png is the iOS MauiIcon only (unused at runtime); excluding
+         it here avoids duplicate-filename errors in Resizetizer on iOS. -->
+    <MauiImage Include="Resources\Images\*" Exclude="Resources\Images\logo_tile.png" />
   </ItemGroup>
 
 </Project>
