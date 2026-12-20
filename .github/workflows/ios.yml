@@ -26,12 +26,12 @@ jobs:
           # (27.3) that requires Xcode 27.3, newer than the runner's Xcode.
           dotnet-version: "10.0.100"
 
-      - name: Select Xcode 26.x
-        # Runner images carry several Xcodes; the default may predate the
-        # iOS SDK pack's minimum (26.0). Point xcode-select at the newest 26.x.
+      - name: Select Xcode 26.0
+        # Xamarin iOS targets require an EXACT Xcode version match with the
+        # iOS SDK pack (26.0.11017 <-> Xcode 26.0); newer 26.x is rejected.
         run: |
           ls /Applications | grep -i xcode || true
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          sudo xcode-select -s /Applications/Xcode_26.0.app
           xcodebuild -version
 
       - name: Install maui-ios workload
