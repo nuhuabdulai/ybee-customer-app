@@ -29,7 +29,10 @@ jobs:
       - name: Install maui-ios workload
         # No sudo: setup-dotnet installs per-user; sudo breaks the SDK's
         # shared-memory directory ownership on macOS runners.
-        run: dotnet workload install maui-ios
+        # --version pins the workload manifest to the SDK 10.0.100 band;
+        # unpinned installs pull the latest iOS pack (27.3), which needs
+        # Xcode 27.3 — newer than the runner image's Xcode 26.6.
+        run: dotnet workload install maui-ios --version 10.0.100
 
       - name: Check signing secrets
         id: signing
