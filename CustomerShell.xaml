@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:YbeeShopManager.Views"
+       x:Class="YbeeShopManager.CustomerShell"
+       Title="Ybee &amp; DP Repairs"
+       Shell.FlyoutBehavior="Disabled"
+       TabBarBackgroundColor="#FFFDF9">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="10" Padding="6,4,10,4">
+            <Image Source="logo_dark.png" HeightRequest="38" WidthRequest="38" VerticalOptions="Center" />
+            <Label Text="Ybee &amp; DP Repairs" FontAttributes="Bold" FontSize="17"
+                   TextColor="#8A3600" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <TabBar>
+        <ShellContent Title="Deals" Route="c-deals"
+                      ContentTemplate="{DataTemplate views:CustomerDealsPage}" />
+        <ShellContent Title="Shop" Route="c-shop"
+                      ContentTemplate="{DataTemplate views:CustomerShopPage}" />
+        <ShellContent Title="Prices" Route="c-prices"
+                      ContentTemplate="{DataTemplate views:CustomerPricesPage}" />
+        <ShellContent Title="Book" Route="c-book"
+                      ContentTemplate="{DataTemplate views:CustomerBookPage}" />
+        <ShellContent Title="Track" Route="c-track"
+                      ContentTemplate="{DataTemplate views:CustomerTrackPage}" />
+        <ShellContent Title="Contact" Route="c-contact"
+                      ContentTemplate="{DataTemplate views:CustomerContactPage}" />
+        <ShellContent Title="Update" Route="c-update"
+                      ContentTemplate="{DataTemplate views:UpdatePage}" />
+    </TabBar>
+
+</Shell>
