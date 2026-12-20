@@ -26,6 +26,14 @@ jobs:
           # (27.3) that requires Xcode 27.3, newer than the runner's Xcode.
           dotnet-version: "10.0.100"
 
+      - name: Select Xcode 26.x
+        # Runner images carry several Xcodes; the default may predate the
+        # iOS SDK pack's minimum (26.0). Point xcode-select at the newest 26.x.
+        run: |
+          ls /Applications | grep -i xcode || true
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          xcodebuild -version
+
       - name: Install maui-ios workload
         # No sudo: setup-dotnet installs per-user; sudo breaks the SDK's
         # shared-memory directory ownership on macOS runners.
