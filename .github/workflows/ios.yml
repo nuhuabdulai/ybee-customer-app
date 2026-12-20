@@ -64,12 +64,14 @@ jobs:
           echo "KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
 
       - name: Restore
-        run: dotnet restore YbeeShopManager.csproj -p:BuildIOS=true -r ios-arm64
+        # EnableWindowsTargeting: the project also lists a Windows TFM, which
+        # restore evaluates even on macOS.
+        run: dotnet restore YbeeShopManager.csproj -p:BuildIOS=true -p:EnableWindowsTargeting=true -r ios-arm64
 
       - name: Build unsigned .app (compile check)
         if: steps.signing.outputs.signed != 'true'
         run: |
-          dotnet build YbeeShopManager.csproj -f net10.0-ios -p:BuildIOS=true -r ios-arm64 -c Release --no-restore
+          dotnet build YbeeShopManager.csproj -f net10.0-ios -p:BuildIOS=true -p:EnableWindowsTargeting=true -r ios-arm64 -c Release --no-restore
           APP=$(find bin/Release/net10.0-ios -maxdepth 3 -name "*.app" -type d | head -1)
           echo "Built app bundle: $APP"
           mkdir -p Payload
@@ -81,7 +83,7 @@ jobs:
         env:
           PROFILE_UUID: ${{ secrets.IOS_PROVISIONING_PROFILE_UUID }}
         run: |
-          dotnet publish YbeeShopManager.csproj -f net10.0-ios -p:BuildIOS=true -r ios-arm64 -c Release --no-restore \
+          dotnet publish YbeeShopManager.csproj -f net10.0-ios -p:BuildIOS=true -p:EnableWindowsTargeting=true -r ios-arm64 -c Release --no-restore \
             -p:CodesignKeychain="$KEYCHAIN" \
             -p:ProvisioningProfile="$PROFILE_UUID" \
             -p:SigningIdentity="Apple Distribution"
