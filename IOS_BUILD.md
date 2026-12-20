@@ -1,5 +1,18 @@
 # iOS build guide — GitHub Actions route (Phase 19)
 
+> **Status 2026-12-20: unsigned build PROVEN** — GitHub Actions run 50641098058
+> ("iOS build", manual dispatch) compiled the full app for iOS and uploaded
+> `YbeeDP_CustomerApp_unsigned.ipa` (17 MB) as a workflow artifact. Version
+> pins that turned out to be necessary (all in `.github/workflows/ios.yml` +
+> `global.json`): .NET SDK **10.0.100 exact** (no roll-forward — newer servicing
+> SDKs pull an iOS pack needing Xcode 27.3), workload install
+> **`maui-ios --version 10.0.100`**, and **`Xcode 26.0` installed via
+> setup-xcode** (the runner image's own Xcode_26.0.app is incomplete, and the
+> iOS pack demands an *exact* Xcode match). Unsigned builds use
+> `-p:EnableCodeSigning=false`; simulator RIDs are not in the pinned packs.
+> Next: Apple Developer account + signing secrets (below) for a signed,
+> installable build.
+
 > Why not the owner's MacBook? The 2015 MacBook runs **macOS Sonoma 14** (patched),
 > which tops out at Xcode 16 / iOS 18 SDK. The target phone is an **iPhone 13 Pro Max
 > on iOS 27**, which that Xcode cannot deploy to, and .NET 8 went out of support in
