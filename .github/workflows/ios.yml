@@ -26,13 +26,14 @@ jobs:
           # (27.3) that requires Xcode 27.3, newer than the runner's Xcode.
           dotnet-version: "10.0.100"
 
-      - name: Select Xcode 26.0
+      - name: Install & select Xcode 26.0
         # Xamarin iOS targets require an EXACT Xcode version match with the
         # iOS SDK pack (26.0.11017 <-> Xcode 26.0); newer 26.x is rejected.
-        run: |
-          ls /Applications | grep -i xcode || true
-          sudo xcode-select -s /Applications/Xcode_26.0.app
-          xcodebuild -version
+        # The runner image's Xcode_26.0.app is incomplete (no MacOSX.sdk),
+        # so install a full copy instead of just selecting it.
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: "26.0"
 
       - name: Install maui-ios workload
         # No sudo: setup-dotnet installs per-user; sudo breaks the SDK's
